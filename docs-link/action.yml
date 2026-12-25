@@ -1,0 +1,10 @@
+name: Docs link
+description: Fails a pull request whose description has no link to a marshalyard/docs pull request.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        # Passed as a variable, never written into the script: anyone can write a description.
+        PR_BODY: ${{ github.event.pull_request.body }}
+      run: python3 "$GITHUB_ACTION_PATH/check.py"

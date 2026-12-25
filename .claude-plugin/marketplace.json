@@ -1,0 +1,6 @@
+{
+  "name": "marshalyard",
+  "description": "The marshalyard contributor toolkit.",
+  "owner": { "name": "marshalyard", "url": "https://github.com/marshalyard" },
+  "plugins": [{ "name": "marshalyard", "source": "./" }]
+}

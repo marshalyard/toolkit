@@ -1,0 +1,7 @@
+{
+  "name": "marshalyard",
+  "description": "The marshalyard way of contributing: change code with its tests, documents and linked pull requests.",
+  "author": { "name": "marshalyard", "url": "https://github.com/marshalyard" },
+  "repository": "https://github.com/marshalyard/toolkit",
+  "license": "MIT OR Apache-2.0"
+}
