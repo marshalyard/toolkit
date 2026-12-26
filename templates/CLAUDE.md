@@ -20,6 +20,8 @@ Run these before every commit:
 - Each change also has a pull request in `marshalyard/docs` that adds an entry to
   `src/changes/<component>.md`. The two link to each other; the docs one is merged second.
 - `README.md` and `docs/` change in the same pull request as the code they describe.
+- The pull request title starts with its kind: `feat:`, `fix:`, `docs:` or `chore:`. It sets the
+  version, and merging releases it.
 - A change in behaviour comes with a test.
 - Stay in scope: <where the scope is written>. Ask before adding a dependency.
 - No AI attribution lines in commits or pull requests.
