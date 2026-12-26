@@ -15,3 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 docs-link/test_check.py
+      - run: python3 pr-title/test_check.py
+      - run: python3 version/test_bump.py
+      - run: python3 tag/test_tag.py

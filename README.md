@@ -10,6 +10,8 @@ and CI checks what can be checked. The reasons are in the
 | `marshalyard:change-code` | a Claude Code skill: from a change to its two linked pull requests |
 | [`templates/CLAUDE.md`](templates/CLAUDE.md) | the rules every session reads, copied into a component |
 | [`docs-link`](docs-link/action.yml) | a CI check for a link to a `marshalyard/docs` pull request |
+| [`pr-title`](pr-title/action.yml) | a CI check that the title says the kind of change, such as `feat:` |
+| [`tag`](tag/action.yml) | tags a merge with its next version, worked out from the title ([ADR 8](https://marshalyard.github.io/docs/adr/0008-tag-every-merge.html)) |
 
 ## Use it in a component
 
@@ -57,10 +59,22 @@ claude plugin install marshalyard@marshalyard --scope project
 The check reads only the description. It does not open the link, so a reviewer still checks that
 the docs pull request is the right one.
 
+4. Add `.github/workflows/pr-title.yml`, the same way, with the `pull_request` types above and
+   `uses: marshalyard/toolkit/pr-title@main`. The title sets the version of the next release.
+5. Add `.github/workflows/release.yml`, which calls the shared tag workflow in
+   `marshalyard/.github` on every push to `main`, and then builds what the repository releases.
+   Every merge is tagged and released; nobody tags by hand.
+
+The version rule is in [`version/bump.py`](version/bump.py), once, so that the title check and the
+tag cannot disagree.
+
 ## Change the toolkit
 
 ```sh
 python3 docs-link/test_check.py
+python3 pr-title/test_check.py
+python3 version/test_bump.py
+python3 tag/test_tag.py
 claude plugin validate .
 claude --plugin-dir .   # try it in a session
 ```

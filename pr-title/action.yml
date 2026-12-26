@@ -1,0 +1,10 @@
+name: Pull request title
+description: Fails a pull request whose title does not start with the kind of change, such as `feat:`.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        # Passed as a variable, never written into the script: anyone can write a title.
+        PR_TITLE: ${{ github.event.pull_request.title }}
+      run: python3 "$GITHUB_ACTION_PATH/check.py"
