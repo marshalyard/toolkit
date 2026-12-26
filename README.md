@@ -82,6 +82,10 @@ claude --plugin-dir .   # try it in a session
 A change merged to `main` reaches every component: the check at once, the plugin when a
 contributor updates it.
 
+Every merge to `main` is tagged `vX.Y.Z` from its pull request title, so the title must start with
+its kind: `feat:`, `fix:`, `docs:` or `chore:`. Components call the checks at `@main` today; a tag
+is there to pin to if a change here ever needs to wait.
+
 ## License
 
 MIT or Apache-2.0, at your option.
