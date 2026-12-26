@@ -1,0 +1,14 @@
+name: Pull request title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  pr-title:
+    name: Title says the kind of change
+    runs-on: ubuntu-latest
+    steps:
+      - uses: marshalyard/toolkit/pr-title@main

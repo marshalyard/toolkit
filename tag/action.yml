@@ -1,0 +1,15 @@
+name: Tag the merge
+description: Tags the checked-out commit with its next version, worked out from the pull request title.
+outputs:
+  tag:
+    description: The tag, such as v0.2.1.
+    value: ${{ steps.tag.outputs.tag }}
+  version:
+    description: The version, such as 0.2.1.
+    value: ${{ steps.tag.outputs.version }}
+runs:
+  using: composite
+  steps:
+    - id: tag
+      shell: bash
+      run: python3 "$GITHUB_ACTION_PATH/tag.py"
