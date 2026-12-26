@@ -34,9 +34,9 @@ push to a repository, use `gh repo fork`. Without `gh`, give them the text and s
 the browser.
 
 1. Push the branch and open the component pull request: what changed, why, how it was checked.
-   Its title starts with the kind of change (`feat:`, `fix:`, `docs:`, `chore:`; `!` after it for a
-   breaking change), because the title sets the version that merging releases.
-   Its docs check fails until step 3.
+   Its docs check fails until step 3. Its title starts with the kind of change (`feat:`, `fix:`,
+   `docs:`, `chore:`; `!` after it for a breaking change), because the title sets the version that
+   merging releases.
 2. In a clone of `marshalyard/docs` (ask where theirs is, or clone into a temporary directory),
    branch from an up-to-date `main` and add an entry at the top of `src/changes/<component>.md`,
    under the introduction:
